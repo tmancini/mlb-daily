@@ -1,0 +1,1562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MLB Morning Edition — WEDNESDAY, APRIL 15, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f4ede1;
+    --ink:   #0f0d0a;
+    --rule:  #0f0d0a;
+    --paper: #fbf7ef;
+    --midnight: #0a0e27;
+    --midnight-ink: #f2e9d8;
+    --rose:  #e85d4c;
+    --rose-deep: #b23a2b;
+    --term:  #05100b;
+    --term-ink: #7cff9b;
+    --term-dim: #3c8a50;
+    --legal: #fff5c2;
+    --legal-rule: #1a1506;
+    --blaze: #ff5e1f;
+    --blaze-deep: #c43a00;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: #111;
+    font-size: 20px;
+    line-height: 1.4;
+  }
+  .mag { max-width: 1320px; margin: 0 auto; }
+  section { min-height: 100vh; padding: 72px 80px 96px; position: relative; overflow: hidden; }
+  @media (max-width: 900px) { section { padding: 56px 32px 72px; } }
+
+  /* ===== Typography defaults ===== */
+  .display { font-family: 'Fraunces', serif; font-weight: 500; letter-spacing: -0.03em; line-height: 0.9; }
+  .serif { font-family: 'Fraunces', serif; }
+  .sans { font-family: 'Inter', sans-serif; }
+  .caps { text-transform: uppercase; letter-spacing: 0.18em; }
+  .rule { height: 2px; background: currentColor; width: 100%; }
+  .rule-thick { height: 8px; }
+  .rule-hair { height: 1px; }
+
+  /* ==================================================== */
+  /* 01. COVER — cream paper, massive display              */
+  /* ==================================================== */
+  .cover {
+    background: var(--cream);
+    color: var(--ink);
+    padding: 64px 80px 80px;
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 20px;
+    font-weight: 600;
+    padding-bottom: 22px;
+    border-bottom: 3px solid var(--ink);
+  }
+  .cover-top .brand { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 700; font-style: italic; letter-spacing: -0.01em; }
+  .cover-masthead {
+    margin-top: 70px;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-variation-settings: "SOFT" 50, "opsz" 144;
+    font-size: clamp(90px, 17vw, 240px);
+    line-height: 0.82;
+    letter-spacing: -0.045em;
+  }
+  .cover-masthead .and { font-style: italic; font-weight: 300; }
+  .cover-date-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 2px solid var(--ink);
+  }
+  .cover-date { font-size: 26px; font-weight: 700; letter-spacing: 0.06em; }
+  .cover-issue { font-size: 26px; font-weight: 700; letter-spacing: 0.06em; }
+  .cover-deck {
+    margin-top: 72px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .cover-num {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(180px, 26vw, 360px);
+    font-weight: 300;
+    line-height: 0.78;
+    letter-spacing: -0.07em;
+    font-style: italic;
+    color: var(--ink);
+  }
+  .cover-deck-text {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 3.1vw, 44px);
+    line-height: 1.12;
+    font-weight: 400;
+    font-style: italic;
+    max-width: 640px;
+    align-self: center;
+  }
+  .cover-deck-text b { font-style: normal; font-weight: 700; }
+  .cover-footnotes {
+    margin-top: 72px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    padding-top: 22px;
+    border-top: 2px solid var(--ink);
+  }
+  .footnote-num { font-family: 'Fraunces', serif; font-size: 64px; font-weight: 400; line-height: 1; }
+  .footnote-lbl { font-size: 18px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; margin-top: 10px; }
+
+  /* ==================================================== */
+  /* 02. SCOREBOARD — paper grid                           */
+  /* ==================================================== */
+  .scores {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .sec-label {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding-bottom: 18px;
+    border-bottom: 3px solid currentColor;
+    margin-bottom: 40px;
+  }
+  .sec-label .sec-num { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 400; font-style: italic; letter-spacing: 0; }
+  .scores-head {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(64px, 10vw, 140px);
+    font-weight: 500;
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+    margin-bottom: 16px;
+  }
+  .scores-head .em { font-style: italic; font-weight: 400; }
+  .scores-deck {
+    font-size: 24px;
+    font-weight: 500;
+    max-width: 780px;
+    margin-bottom: 56px;
+    line-height: 1.35;
+  }
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 2px solid var(--ink);
+    border-left: 2px solid var(--ink);
+  }
+  @media (max-width: 1100px) { .games-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 700px) { .games-grid { grid-template-columns: 1fr; } }
+  .game-row {
+    border-right: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    padding: 28px 28px 24px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 16px;
+    background: var(--paper);
+    position: relative;
+  }
+  .game-num {
+    font-family: 'Fraunces', serif;
+    font-size: 34px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1;
+    color: var(--ink);
+    opacity: 0.55;
+  }
+  .game-teams { display: grid; gap: 6px; }
+  .team-line {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .team-abbr {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .team-name {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .team-score {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 0.85;
+  }
+  .team-lost { opacity: 0.45; }
+  .team-lost .team-score { font-weight: 300; }
+  .team-won .team-score { font-weight: 500; }
+  .team-won { position: relative; }
+  .game-meta {
+    border-top: 1px solid rgba(15,13,10,0.35);
+    padding-top: 14px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .meta-label {
+    display: inline-block;
+    min-width: 28px;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+  }
+  .meta-venue { font-style: italic; opacity: 0.6; margin-top: 6px; font-size: 16px; }
+
+  /* ==================================================== */
+  /* 03. GAME OF THE NIGHT — midnight feature              */
+  /* ==================================================== */
+  .marquee {
+    background: var(--midnight);
+    color: var(--midnight-ink);
+    padding: 96px 80px 120px;
+    position: relative;
+  }
+  .marquee::before {
+    content: '';
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(242,233,216,0.2);
+    pointer-events: none;
+  }
+  .marquee .sec-label { color: var(--midnight-ink); border-color: var(--midnight-ink); }
+  .marquee-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(72px, 11vw, 170px);
+    line-height: 0.85;
+    letter-spacing: -0.035em;
+    margin: 40px 0 20px;
+    max-width: 1000px;
+  }
+  .marquee-title em { font-style: normal; font-weight: 600; color: var(--rose); }
+  .marquee-body {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .marquee-body { grid-template-columns: 1fr; } }
+  .marquee-lede {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    line-height: 1.35;
+    font-weight: 400;
+    max-width: 720px;
+  }
+  .marquee-lede::first-letter {
+    font-family: 'Fraunces', serif;
+    font-size: 140px;
+    font-weight: 400;
+    float: left;
+    line-height: 0.8;
+    padding: 10px 18px 0 0;
+    font-style: italic;
+    color: var(--rose);
+  }
+  .marquee-score {
+    font-family: 'Fraunces', serif;
+    line-height: 0.85;
+    border-top: 2px solid var(--midnight-ink);
+    border-bottom: 2px solid var(--midnight-ink);
+    padding: 24px 0 28px;
+  }
+  .marquee-score .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.7;
+  }
+  .marquee-score .team {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 14px 0;
+  }
+  .marquee-score .team.win { color: var(--rose); }
+  .marquee-score .team .tn { font-size: 32px; font-weight: 400; letter-spacing: -0.02em; }
+  .marquee-score .team .ts { font-size: 110px; font-weight: 500; letter-spacing: -0.04em; }
+  .marquee-score .fmt {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: right;
+    margin-top: 14px;
+    opacity: 0.65;
+  }
+
+  .marquee-sidebar {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 44px;
+    border-top: 1px solid rgba(242,233,216,0.28);
+    padding-top: 36px;
+  }
+  .ms-item .ms-num {
+    font-family: 'Fraunces', serif;
+    font-size: 80px;
+    line-height: 0.85;
+    font-weight: 400;
+    font-style: italic;
+  }
+  .ms-item .ms-lbl {
+    font-size: 17px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-top: 14px;
+    max-width: 260px;
+  }
+
+  /* ==================================================== */
+  /* 04. TOP HITTERS — rose alert stamp                    */
+  /* ==================================================== */
+  .hitters {
+    background: var(--rose);
+    color: #1a0604;
+  }
+  .hitters .sec-label { color: #1a0604; border-color: #1a0604; }
+  .hitters-head {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(72px, 12vw, 190px);
+    line-height: 0.82;
+    letter-spacing: -0.04em;
+    margin-bottom: 28px;
+  }
+  .hitters-head em { font-style: italic; font-weight: 300; }
+  .hitters-deck {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-style: italic;
+    max-width: 780px;
+    margin-bottom: 64px;
+    line-height: 1.3;
+  }
+  .stamp {
+    position: absolute;
+    top: 72px;
+    right: 80px;
+    width: 200px;
+    height: 200px;
+    border: 5px solid #1a0604;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: rotate(-9deg);
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    text-align: center;
+    padding: 20px;
+  }
+  .stamp .s1 { font-size: 17px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .stamp .s2 { font-family: 'Fraunces', serif; font-size: 62px; line-height: 0.9; font-weight: 400; font-style: italic; margin: 6px 0; }
+  .stamp .s3 { font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; }
+  @media (max-width: 900px) { .stamp { position: static; margin-bottom: 40px; transform: rotate(-6deg); } }
+
+  .hitter-list {
+    border-top: 3px solid #1a0604;
+  }
+  .hitter-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 1.3fr;
+    gap: 40px;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(26,6,4,0.4);
+    align-items: center;
+  }
+  .hitter-row.hitter-hero {
+    padding: 40px 0 36px;
+    border-bottom: 3px solid #1a0604;
+    background: rgba(26,6,4,0.04);
+  }
+  .hitter-hero .rank { font-size: 130px !important; }
+  .hitter-hero .hitter-name { font-size: 56px !important; }
+  .hitter-hero .stat-primary { font-size: 48px !important; }
+  .rank {
+    font-family: 'Fraunces', serif;
+    font-size: 88px;
+    line-height: 0.85;
+    font-weight: 400;
+    font-style: italic;
+    text-align: right;
+  }
+  .hitter-name {
+    font-family: 'Fraunces', serif;
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .hitter-team {
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-top: 10px;
+    opacity: 0.75;
+  }
+  .stat-primary {
+    font-family: 'Fraunces', serif;
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .stat-detail {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-top: 10px;
+    opacity: 0.75;
+  }
+  .stat-detail b { font-weight: 800; opacity: 1; }
+
+  /* ==================================================== */
+  /* 05. PITCHERS — terminal                               */
+  /* ==================================================== */
+  .arms {
+    background: var(--term);
+    color: var(--term-ink);
+  }
+  .arms .sec-label { color: var(--term-ink); border-color: var(--term-ink); }
+  .arms-head {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(72px, 11vw, 170px);
+    line-height: 0.85;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    margin-bottom: 20px;
+  }
+  .arms-head em { font-style: italic; font-weight: 300; color: var(--term-dim); }
+  .arms-deck {
+    font-size: 22px;
+    font-weight: 500;
+    max-width: 820px;
+    margin-bottom: 56px;
+    color: var(--term-dim);
+    line-height: 1.45;
+  }
+  .arms-prompt {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--term-dim);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .arms-prompt::before { content: '> '; }
+  .pitch-list {
+    border-top: 2px dashed var(--term-dim);
+  }
+  .pitch-row {
+    display: grid;
+    grid-template-columns: 80px 1.2fr 2fr auto;
+    gap: 36px;
+    padding: 26px 0;
+    border-bottom: 1px dashed rgba(124,255,155,0.25);
+    align-items: center;
+  }
+  .pitch-rank {
+    font-family: 'Fraunces', serif;
+    font-size: 60px;
+    line-height: 1;
+    color: var(--term-dim);
+    font-weight: 300;
+    font-style: italic;
+  }
+  .pitch-name {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--term-ink);
+  }
+  .pitch-team {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: 8px;
+    color: var(--term-dim);
+  }
+  .pitch-line {
+    display: flex;
+    gap: 24px;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+  .pl-stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .pl-num {
+    font-family: 'Fraunces', serif;
+    font-size: 44px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .pl-lbl {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--term-dim);
+  }
+  .dec {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    padding: 10px 18px;
+    border: 2px solid currentColor;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .dec-w { color: var(--term-ink); }
+  .dec-l { color: #ff6b6b; }
+  .dec-s { color: #ffd166; }
+
+  /* ==================================================== */
+  /* 06. INJURY REPORT — legal pad                         */
+  /* ==================================================== */
+  .wounded {
+    background: var(--legal);
+    color: var(--legal-rule);
+    position: relative;
+  }
+  .wounded::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 120px;
+    width: 2px;
+    background: rgba(229,57,53,0.5);
+  }
+  @media (max-width: 900px) { .wounded::before { left: 40px; } }
+  .wounded .sec-label { color: var(--legal-rule); border-color: var(--legal-rule); }
+  .wounded-head {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(72px, 11vw, 170px);
+    line-height: 0.85;
+    letter-spacing: -0.035em;
+    margin-bottom: 32px;
+  }
+  .wounded-head em { font-style: italic; }
+  .wounded-intro {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    line-height: 1.4;
+    max-width: 880px;
+    margin-bottom: 64px;
+  }
+  .wounded-intro::first-letter {
+    font-family: 'Fraunces', serif;
+    font-size: 140px;
+    font-weight: 500;
+    float: left;
+    line-height: 0.78;
+    padding: 14px 18px 0 0;
+    color: #c02200;
+  }
+  .inj-list {
+    border-top: 3px solid var(--legal-rule);
+  }
+  .inj-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 1.4fr;
+    gap: 32px;
+    padding: 26px 0;
+    border-bottom: 1px solid rgba(26,21,6,0.35);
+    align-items: baseline;
+  }
+  .inj-tag {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    padding: 9px 14px;
+    background: var(--legal-rule);
+    color: var(--legal);
+    text-align: center;
+    justify-self: start;
+    line-height: 1;
+  }
+  .tag-il60 { background: #c02200; color: #fff; }
+  .tag-il15 { background: #1a1506; color: var(--legal); }
+  .tag-il10 { background: #5a4a10; color: var(--legal); }
+  .tag-act  { background: #266b2a; color: #fff; }
+  .tag-pat  { background: #2d5aa0; color: #fff; }
+  .inj-name {
+    font-family: 'Fraunces', serif;
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .inj-team {
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-top: 8px;
+    opacity: 0.7;
+  }
+  .inj-detail {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.35;
+  }
+
+  /* ==================================================== */
+  /* 07. FINAL — blaze orange stat block                   */
+  /* ==================================================== */
+  .finish {
+    background: var(--blaze);
+    color: #1a0600;
+    padding: 110px 80px 120px;
+  }
+  .finish .sec-label { color: #1a0600; border-color: #1a0600; }
+  .finish-head {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(60px, 9vw, 130px);
+    line-height: 0.88;
+    margin-bottom: 76px;
+    max-width: 1100px;
+  }
+  .finish-head b { font-weight: 600; font-style: normal; }
+  .finish-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px 60px;
+    margin-bottom: 80px;
+  }
+  @media (max-width: 900px) { .finish-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .finish-grid { grid-template-columns: 1fr; } }
+  .bigstat { border-top: 4px solid #1a0600; padding-top: 22px; }
+  .bigstat .bn {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(120px, 18vw, 220px);
+    line-height: 0.82;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+  }
+  .bigstat .bl {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: 14px;
+    line-height: 1.35;
+  }
+  .colophon {
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 4px solid #1a0600;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  .colo-sig {
+    font-family: 'Fraunces', serif;
+    font-size: 44px;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.02em;
+  }
+  .colo-meta { font-size: 18px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-align: right; }
+</style>
+</head>
+<body>
+<div class="mag">
+
+  <!-- ========== 01 COVER ========== -->
+  <section class="cover">
+    <div class="cover-top">
+      <div class="brand">MLB Morning Edition</div>
+      <div>VOL. I &middot; NO. 02</div>
+    </div>
+    <h1 class="cover-masthead display">
+      Baseball,<br><span class="and">in the</span> Morning.
+    </h1>
+    <div class="cover-date-row">
+      <div class="cover-date">WEDNESDAY, APRIL 15, 2026</div>
+      <div class="cover-issue">FIFTEEN GAMES &middot; ONE NIGHT</div>
+    </div>
+    <div class="cover-deck">
+      <div class="cover-num">5</div>
+      <div class="cover-deck-text">
+        runs scored in the bottom of the ninth to complete San Diego's walk-off miracle. <b>5</b> one-run finishes. <b>2</b> walk-offs. The Padres down five, then suddenly not.
+      </div>
+    </div>
+    <div class="cover-footnotes">
+      <div>
+        <div class="footnote-num">134</div>
+        <div class="footnote-lbl">Runs scored</div>
+      </div>
+      <div>
+        <div class="footnote-num">5</div>
+        <div class="footnote-lbl">One-run games</div>
+      </div>
+      <div>
+        <div class="footnote-num">2</div>
+        <div class="footnote-lbl">Walk-offs</div>
+      </div>
+      <div>
+        <div class="footnote-num">1</div>
+        <div class="footnote-lbl">Shutout</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 02 SCOREBOARD ========== -->
+  <section class="scores">
+    <div class="sec-label"><span class="sec-num">i.</span> The Scoreboard</div>
+    <h2 class="scores-head">Fifteen <span class="em">results,</span><br>in full.</h2>
+    <p class="scores-deck">The full ledger from a Wednesday that refused to be ordinary. Five one-run decisions, two walk-offs, one extra-inning affair, one shutout, and a Padres comeback that bent the laws of probability.</p>
+    <div class="games-grid">
+
+    <div class="game-row">
+      <div class="game-num">01</div>
+      <div class="game-teams">
+        <div class="team-line team-won">
+          <span class="team-abbr">ARI</span>
+          <span class="team-name">Arizona Diamondbacks</span>
+          <span class="team-score">8</span>
+        </div>
+        <div class="team-line team-lost">
+          <span class="team-abbr">BAL</span>
+          <span class="team-name">Baltimore Orioles</span>
+          <span class="team-score">5</span>
+        </div>
+      </div>
+      <div class="game-meta">
+        <div class="meta-line"><span class="meta-label">W</span> Ryan Thompson</div>
+        <div class="meta-line"><span class="meta-label">L</span> Tyler Wells</div>
+        <div class="meta-line"><span class="meta-label">SV</span> Juan Morillo</div>
+        <div class="meta-line meta-venue">Oriole Park at Camden Yards &middot; 10 innings</div>
+      </div>
+    </div>
+
+    <div class="game-row">
+      <div class="game-num">02</div>
+      <div class="game-teams">
+        <div class="team-line team-lost">
+          <span class="team-abbr">CLE</span>
+          <span class="team-name">Cleveland Guardians</span>
+          <span class="team-score">3</span>
+        </div>
+        <div class="team-line team-won">
+          <span class="team-abbr">STL</span>
+          <span class="team-name">St. Louis Cardinals</span>
+          <span class="team-score">5</span>
+        </div>
+      </div>
+      <div class="game-meta">
+        <div class="meta-line"><span class="meta-label">W</span> Dustin May</div>
+        <div class="meta-line"><span class="meta-label">L</span> Connor Brogdon</div>
+        <div class="meta-line"><span class="meta-label">SV</span> Riley O&#x27;Brien</div>
+        <div class="meta-line meta-venue">Busch Stadium</div>
+      </div>
+    </div>
+
+    <div class="game-row">
+      <div class="game-num">03</div>
+      <div class="game-teams">
+        <div class="team-line team-won">
+          <span class="team-abbr">BOS</span>
+          <span class="team-name">Boston Red Sox</span>
+          <span class="team-score">9</span>
+        </div>
+        <div class="team-line team-lost">
+          <span class="team-abbr">MIN</span>
+          <span class="team-name">Minnesota Twins</span>
+          <span class="team-score">5</span>
+        </div>
+      </div>
+      <div class="game-meta">
+        <div class="meta-line"><span class="meta-label">W</span> Connelly Early</div>
+        <div class="meta-line"><span class="meta-label">L</span> Simeon Woods Richardson</div>
+        <div class="meta-line meta-venue">Target Field</div>
+      </div>
+    </div>
+
+    <div class="game-row">
+      <div class="game-num">04</div>
+      <div class="game-teams">
+        <div class="team-line team-lost">
+          <span class="team-abbr">KC</span>
+          <span class="team-name">Kansas City Royals</span>
+          <span class="team-score">1</span>
+        </div>
+        <div class="team-line team-won">
+          <span class="team-abbr">DET</span>
+          <span class="team-name">Detroit Tigers</span>
+          <span class="team-score">2</span>
+        </div>
+      </div>
+      <div class="game-meta">
+        <div class="meta-line"><span class="meta-label">W</span> Kyle Finnegan</div>
+        <div class="meta-line"><span class="meta-label">L</span> Eli Morgan</div>
+        <div class="meta-line"><span class="meta-label">SV</span> Kenley Jansen</div>
+        <div class="meta-line meta-venue">Comerica Park</div>
+      </div>
+    </div>
+
+    <div class="game-row">
+      <div class="game-num">05</div>
+      <div class="game-teams">
+        <div class="team-line team-lost">
+          <span class="team-abbr">WSH</span>
+          <span class="team-name">Washington Nationals</span>
+          <span class="team-score">0</span>
+        </div>
+        <div class="team-line team-won">
+          <span class="team-abbr">PIT</span>
+          <span class="team-name">Pittsburgh Pirates</span>
+          <span class="team-score">2</span>
+        </div>
+      </div>
+      <div class="game-meta">
+        <div class="meta-line"><span class="meta-label">W</span> Carmen Mlodzinski</div>
+        <div class="meta-line"><span class="meta-label">L</span> Jake Irvin</div>
+        <div class="meta-line"><span class="meta-label">SV</span> Dennis Santana</div>
+        <div class="meta-line meta-venue">PNC Park</div>
+      </div>
+    </div>
+
+    <div class="game-row">
+      <div class="game-num">06</div>
+      <div class="game-teams">
+        <div class="team-line team-lost">
+          <span class="team-abbr">SF</span>
+          <span class="team-name">San Francisco Giants</span>
+          <span class="team-score">3</span>
+        </div>
+        <div class="team-line team-won">
+          <span class="team-abbr">CIN</span>
+          <span class="team-name">Cincinnati Reds</span>
+          <span class="team-score">8</span>
+        </div>
+      </div>
+      <div class="game-meta">
+        <div class="meta-line"><span class="meta-label">W</span> Rhett Lowder</div>
+        <div class="meta-line"><span class="meta-label">L</span> Tyler Mahle</div>
+        <div class="meta-line meta-venue">Great American Ball Park</div>
+      </div>
+    </div>
+
+    <div class="game-row">
+      <div class="game-num">07</div>
+      <div class="game-teams">
+        <div class="team-line team-won">
+          <span class="team-abbr">CHC</span>
+          <span class="team-name">Chicago Cubs</span>
+          <span class="team-score">11</span>
+        </div>
+        <div class="team-line team-lost">
+          <span class="team-abbr">PHI</span>
+          <span class="team-name">Philadelphia Phillies</span>
+          <span class="team-score">2</span>
+        </div>
+      </div>
+      <div class="game-meta">
+        <div class="meta-line"><span class="meta-label">W</span> Shota Imanaga</div>
+        <div class="meta-line"><span class="meta-label">L</span> Jes&uacute;s Luzardo</div>
+        <div class="meta-line meta-venue">Citizens Bank Park</div>
+      </div>
+    </div>
+
+    <div class="game-row">
+      <div class="game-num">08</div>
+      <div class="game-teams">
+        <div class="team-line team-lost">
+          <span class="team-abbr">LAA</span>
+          <span class="team-name">Los Angeles Angels</span>
+          <span class="team-score">4</span>
+        </div>
+        <div class="team-line team-won">
+          <span class="team-abbr">NYY</span>
+          <span class="team-name">New York Yankees</span>
+          <span class="team-score">5</span>
+        </div>
+      </div>
+      <div class="game-meta">
+        <div class="meta-line"><span class="meta-label">W</span> David Bednar</div>
+        <div class="meta-line"><span class="meta-label">L</span> Jordan Romano</div>
+        <div class="meta-line meta-venue">Yankee Stadium &middot; Walk-off</div>
+      </div>
+    </div>
+
+    <div class="game-row">
+      <div class="game-num">09</div>
+      <div class="game-teams">
+        <div class="team-line team-lost">
+          <span class="team-abbr">MIA</span>
+          <span class="team-name">Miami Marlins</span>
+          <span class="team-score">3</span>
+        </div>
+        <div class="team-line team-won">
+          <span class="team-abbr">ATL</span>
+          <span class="team-name">Atlanta Braves</span>
+          <span class="team-score">6</span>
+        </div>
+      </div>
+      <div class="game-meta">
+        <div class="meta-line"><span class="meta-label">W</span> Bryce Elder</div>
+        <div class="meta-line"><span class="meta-label">L</span> Chris Paddack</div>
+        <div class="meta-line"><span class="meta-label">SV</span> Raisel Iglesias</div>
+        <div class="meta-line meta-venue">Truist Park</div>
+      </div>
+    </div>
+
+    <div class="game-row">
+      <div class="game-num">10</div>
+      <div class="game-teams">
+        <div class="team-line team-won">
+          <span class="team-abbr">TB</span>
+          <span class="team-name">Tampa Bay Rays</span>
+          <span class="team-score">8</span>
+        </div>
+        <div class="team-line team-lost">
+          <span class="team-abbr">CWS</span>
+          <span class="team-name">Chicago White Sox</span>
+          <span class="team-score">3</span>
+        </div>
+      </div>
+      <div class="game-meta">
+        <div class="meta-line"><span class="meta-label">W</span> Jesse Scholtens</div>
+        <div class="meta-line"><span class="meta-label">L</span> Sean Burke</div>
+        <div class="meta-line meta-venue">Rate Field</div>
+      </div>
+    </div>
+
+    <div class="game-row">
+      <div class="game-num">11</div>
+      <div class="game-teams">
+        <div class="team-line team-lost">
+          <span class="team-abbr">TOR</span>
+          <span class="team-name">Toronto Blue Jays</span>
+          <span class="team-score">1</span>
+        </div>
+        <div class="team-line team-won">
+          <span class="team-abbr">MIL</span>
+          <span class="team-name">Milwaukee Brewers</span>
+          <span class="team-score">2</span>
+        </div>
+      </div>
+      <div class="game-meta">
+        <div class="meta-line"><span class="meta-label">W</span> Aaron Ashby</div>
+        <div class="meta-line"><span class="meta-label">L</span> Tyler Rogers</div>
+        <div class="meta-line"><span class="meta-label">SV</span> Abner Uribe</div>
+        <div class="meta-line meta-venue">American Family Field</div>
+      </div>
+    </div>
+
+    <div class="game-row">
+      <div class="game-num">12</div>
+      <div class="game-teams">
+        <div class="team-line team-lost">
+          <span class="team-abbr">COL</span>
+          <span class="team-name">Colorado Rockies</span>
+          <span class="team-score">1</span>
+        </div>
+        <div class="team-line team-won">
+          <span class="team-abbr">HOU</span>
+          <span class="team-name">Houston Astros</span>
+          <span class="team-score">3</span>
+        </div>
+      </div>
+      <div class="game-meta">
+        <div class="meta-line"><span class="meta-label">W</span> Spencer Arrighetti</div>
+        <div class="meta-line"><span class="meta-label">L</span> Jose Quintana</div>
+        <div class="meta-line"><span class="meta-label">SV</span> Enyel De Los Santos</div>
+        <div class="meta-line meta-venue">Daikin Park</div>
+      </div>
+    </div>
+
+    <div class="game-row">
+      <div class="game-num">13</div>
+      <div class="game-teams">
+        <div class="team-line team-lost">
+          <span class="team-abbr">SEA</span>
+          <span class="team-name">Seattle Mariners</span>
+          <span class="team-score">6</span>
+        </div>
+        <div class="team-line team-won">
+          <span class="team-abbr">SD</span>
+          <span class="team-name">San Diego Padres</span>
+          <span class="team-score">7</span>
+        </div>
+      </div>
+      <div class="game-meta">
+        <div class="meta-line"><span class="meta-label">W</span> Alek Jacob</div>
+        <div class="meta-line"><span class="meta-label">L</span> Andr&eacute;s Mu&ntilde;oz</div>
+        <div class="meta-line meta-venue">Petco Park &middot; Walk-off</div>
+      </div>
+    </div>
+
+    <div class="game-row">
+      <div class="game-num">14</div>
+      <div class="game-teams">
+        <div class="team-line team-lost">
+          <span class="team-abbr">TEX</span>
+          <span class="team-name">Texas Rangers</span>
+          <span class="team-score">5</span>
+        </div>
+        <div class="team-line team-won">
+          <span class="team-abbr">OAK</span>
+          <span class="team-name">Athletics</span>
+          <span class="team-score">6</span>
+        </div>
+      </div>
+      <div class="game-meta">
+        <div class="meta-line"><span class="meta-label">W</span> Hogan Harris</div>
+        <div class="meta-line"><span class="meta-label">L</span> Jalen Beeks</div>
+        <div class="meta-line"><span class="meta-label">SV</span> Joel Kuhnel</div>
+        <div class="meta-line meta-venue">Sutter Health Park</div>
+      </div>
+    </div>
+
+    <div class="game-row">
+      <div class="game-num">15</div>
+      <div class="game-teams">
+        <div class="team-line team-lost">
+          <span class="team-abbr">NYM</span>
+          <span class="team-name">New York Mets</span>
+          <span class="team-score">2</span>
+        </div>
+        <div class="team-line team-won">
+          <span class="team-abbr">LAD</span>
+          <span class="team-name">Los Angeles Dodgers</span>
+          <span class="team-score">8</span>
+        </div>
+      </div>
+      <div class="game-meta">
+        <div class="meta-line"><span class="meta-label">W</span> Shohei Ohtani</div>
+        <div class="meta-line"><span class="meta-label">L</span> Clay Holmes</div>
+        <div class="meta-line meta-venue">UNIQLO Field at Dodger Stadium</div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ========== 03 MARQUEE ========== -->
+  <section class="marquee">
+    <div class="sec-label"><span class="sec-num">ii.</span> Game of the Night</div>
+    <h2 class="marquee-title">Five runs. <em>Bottom nine.</em> Padres walk off.</h2>
+    <div class="marquee-body">
+      <p class="marquee-lede">
+        Down 6&ndash;2 entering the bottom of the ninth, San Diego staged the kind of comeback that makes closers question their career choices. Andr&eacute;s Mu&ntilde;oz entered with a four-run cushion and left with a loss. The Padres sent nine men to the plate in the final frame, scoring five times to stun Seattle. Two outs when the winning run crossed. The kind of inning that empties the dugout and fills the post-game quotes with words no one quite means yet. Luke Raley went 4-for-5 in a losing effort that deserved better.
+      </p>
+      <div class="marquee-score">
+        <div class="label">Final &middot; 9 innings</div>
+        <div class="team ">
+          <span class="tn">Seattle Mariners</span>
+          <span class="ts">6</span>
+        </div>
+        <div class="team win">
+          <span class="tn">San Diego Padres</span>
+          <span class="ts">7</span>
+        </div>
+        <div class="fmt">W &middot; Alek Jacob  /  L &middot; Andr&eacute;s Mu&ntilde;oz</div>
+      </div>
+    </div>
+    <div class="marquee-sidebar">
+      <div class="ms-item">
+        <div class="ms-num">11</div>
+        <div class="ms-lbl">Shota Imanaga K&rsquo;s in Cubs&rsquo; 11&ndash;2 demolition</div>
+      </div>
+      <div class="ms-item">
+        <div class="ms-num">6</div>
+        <div class="ms-lbl">RBI for Sal Stewart&rsquo;s two-homer eruption</div>
+      </div>
+      <div class="ms-item">
+        <div class="ms-num">2&ndash;0</div>
+        <div class="ms-lbl">Pittsburgh shuts the door on Washington</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 04 HITTERS ========== -->
+  <section class="hitters">
+    <div class="stamp">
+      <div class="s1">Top of</div>
+      <div class="s2">the Order</div>
+      <div class="s3">APRIL 15</div>
+    </div>
+    <div class="sec-label"><span class="sec-num">iii.</span> Bat Rack</div>
+    <h2 class="hitters-head">Sal Stewart <em>chose</em><br>violence.</h2>
+    <p class="hitters-deck">Ten names, from a night the exit velocities ran hot. Stewart launched two balls out of Great American Ball Park and drove in six. Behind him, the Cubs dismantled Philadelphia top to bottom.</p>
+    <div class="hitter-list">
+
+    <div class="hitter-row hitter-hero">
+      <div class="rank">01</div>
+      <div class="hitter-body">
+        <div class="hitter-name">Sal Stewart</div>
+        <div class="hitter-team">CIN &middot; Reds</div>
+      </div>
+      <div class="hitter-stats">
+        <div class="stat-primary">2-for-4</div>
+        <div class="stat-detail"><b>2</b> HR &middot; <b>6</b> RBI &middot; <b>2</b> R</div>
+      </div>
+    </div>
+
+    <div class="hitter-row ">
+      <div class="rank">02</div>
+      <div class="hitter-body">
+        <div class="hitter-name">Nico Hoerner</div>
+        <div class="hitter-team">CHC &middot; Cubs</div>
+      </div>
+      <div class="hitter-stats">
+        <div class="stat-primary">3-for-5</div>
+        <div class="stat-detail"><b>1</b> HR &middot; <b>5</b> RBI &middot; <b>2</b> R &middot; <b>1</b> SB</div>
+      </div>
+    </div>
+
+    <div class="hitter-row ">
+      <div class="rank">03</div>
+      <div class="hitter-body">
+        <div class="hitter-name">Trevor Story</div>
+        <div class="hitter-team">BOS &middot; Red Sox</div>
+      </div>
+      <div class="hitter-stats">
+        <div class="stat-primary">2-for-4</div>
+        <div class="stat-detail"><b>1</b> HR &middot; <b>1</b> 2B &middot; <b>5</b> RBI &middot; <b>1</b> R</div>
+      </div>
+    </div>
+
+    <div class="hitter-row ">
+      <div class="rank">04</div>
+      <div class="hitter-body">
+        <div class="hitter-name">Adrian Del Castillo</div>
+        <div class="hitter-team">ARI &middot; Diamondbacks</div>
+      </div>
+      <div class="hitter-stats">
+        <div class="stat-primary">2-for-5</div>
+        <div class="stat-detail"><b>1</b> HR &middot; <b>1</b> 3B &middot; <b>5</b> RBI &middot; <b>1</b> R</div>
+      </div>
+    </div>
+
+    <div class="hitter-row ">
+      <div class="rank">05</div>
+      <div class="hitter-body">
+        <div class="hitter-name">Luke Raley</div>
+        <div class="hitter-team">SEA &middot; Mariners</div>
+      </div>
+      <div class="hitter-stats">
+        <div class="stat-primary">4-for-5</div>
+        <div class="stat-detail"><b>1</b> HR &middot; <b>1</b> 2B &middot; <b>2</b> RBI &middot; <b>2</b> R</div>
+      </div>
+    </div>
+
+    <div class="hitter-row ">
+      <div class="rank">06</div>
+      <div class="hitter-body">
+        <div class="hitter-name">Dalton Rushing</div>
+        <div class="hitter-team">LAD &middot; Dodgers</div>
+      </div>
+      <div class="hitter-stats">
+        <div class="stat-primary">2-for-4</div>
+        <div class="stat-detail"><b>1</b> HR &middot; <b>1</b> 2B &middot; <b>4</b> RBI &middot; <b>2</b> R</div>
+      </div>
+    </div>
+
+    <div class="hitter-row ">
+      <div class="rank">07</div>
+      <div class="hitter-body">
+        <div class="hitter-name">Matt Shaw</div>
+        <div class="hitter-team">CHC &middot; Cubs</div>
+      </div>
+      <div class="hitter-stats">
+        <div class="stat-primary">3-for-4</div>
+        <div class="stat-detail"><b>3</b> 2B &middot; <b>2</b> RBI &middot; <b>3</b> R</div>
+      </div>
+    </div>
+
+    <div class="hitter-row ">
+      <div class="rank">08</div>
+      <div class="hitter-body">
+        <div class="hitter-name">Dansby Swanson</div>
+        <div class="hitter-team">CHC &middot; Cubs</div>
+      </div>
+      <div class="hitter-stats">
+        <div class="stat-primary">3-for-5</div>
+        <div class="stat-detail"><b>1</b> HR &middot; <b>2</b> RBI &middot; <b>2</b> R</div>
+      </div>
+    </div>
+
+    <div class="hitter-row ">
+      <div class="rank">09</div>
+      <div class="hitter-body">
+        <div class="hitter-name">Nathan Church</div>
+        <div class="hitter-team">STL &middot; Cardinals</div>
+      </div>
+      <div class="hitter-stats">
+        <div class="stat-primary">3-for-4</div>
+        <div class="stat-detail"><b>1</b> 2B &middot; <b>1</b> RBI &middot; <b>2</b> R &middot; <b>1</b> SB</div>
+      </div>
+    </div>
+
+    <div class="hitter-row ">
+      <div class="rank">10</div>
+      <div class="hitter-body">
+        <div class="hitter-name">Andruw Monasterio</div>
+        <div class="hitter-team">BOS &middot; Red Sox</div>
+      </div>
+      <div class="hitter-stats">
+        <div class="stat-primary">3-for-5</div>
+        <div class="stat-detail"><b>1</b> 2B &middot; <b>1</b> RBI &middot; <b>1</b> R</div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ========== 05 PITCHERS ========== -->
+  <section class="arms">
+    <div class="sec-label"><span class="sec-num">iv.</span> The Rubber</div>
+    <h2 class="arms-head">Ten arms, <em>one Wednesday</em>.</h2>
+    <div class="arms-prompt">mlb.arms --date 2026-04-15 --sort gamescore --head 10</div>
+    <p class="arms-deck">What the pitchers gave the night. Shota Imanaga&rsquo;s eleven-strikeout masterclass in Philadelphia is the line that silenced Citizens Bank Park; Dylan Cease threw six shutout innings in a game his offense forgot to support.</p>
+    <div class="pitch-list">
+
+    <div class="pitch-row">
+      <div class="pitch-rank">01</div>
+      <div class="pitch-info">
+        <div class="pitch-name">Shota Imanaga</div>
+        <div class="pitch-team">CHC &middot; Cubs</div>
+      </div>
+      <div class="pitch-line">
+        <span class="pl-stat"><span class="pl-num">6.0</span><span class="pl-lbl">IP</span></span>
+        <span class="pl-stat"><span class="pl-num">11</span><span class="pl-lbl">K</span></span>
+        <span class="pl-stat"><span class="pl-num">3</span><span class="pl-lbl">H</span></span>
+        <span class="pl-stat"><span class="pl-num">1</span><span class="pl-lbl">ER</span></span>
+        <span class="pl-stat"><span class="pl-num">1</span><span class="pl-lbl">BB</span></span>
+      </div>
+      <div class="pitch-dec"><span class="dec dec-w">WIN</span></div>
+    </div>
+
+    <div class="pitch-row">
+      <div class="pitch-rank">02</div>
+      <div class="pitch-info">
+        <div class="pitch-name">Dylan Cease</div>
+        <div class="pitch-team">TOR &middot; Blue Jays</div>
+      </div>
+      <div class="pitch-line">
+        <span class="pl-stat"><span class="pl-num">6.0</span><span class="pl-lbl">IP</span></span>
+        <span class="pl-stat"><span class="pl-num">6</span><span class="pl-lbl">K</span></span>
+        <span class="pl-stat"><span class="pl-num">2</span><span class="pl-lbl">H</span></span>
+        <span class="pl-stat"><span class="pl-num">0</span><span class="pl-lbl">ER</span></span>
+        <span class="pl-stat"><span class="pl-num">3</span><span class="pl-lbl">BB</span></span>
+      </div>
+      <div class="pitch-dec"></div>
+    </div>
+
+    <div class="pitch-row">
+      <div class="pitch-rank">03</div>
+      <div class="pitch-info">
+        <div class="pitch-name">Connelly Early</div>
+        <div class="pitch-team">BOS &middot; Red Sox</div>
+      </div>
+      <div class="pitch-line">
+        <span class="pl-stat"><span class="pl-num">6.0</span><span class="pl-lbl">IP</span></span>
+        <span class="pl-stat"><span class="pl-num">5</span><span class="pl-lbl">K</span></span>
+        <span class="pl-stat"><span class="pl-num">2</span><span class="pl-lbl">H</span></span>
+        <span class="pl-stat"><span class="pl-num">1</span><span class="pl-lbl">ER</span></span>
+        <span class="pl-stat"><span class="pl-num">2</span><span class="pl-lbl">BB</span></span>
+      </div>
+      <div class="pitch-dec"><span class="dec dec-w">WIN</span></div>
+    </div>
+
+    <div class="pitch-row">
+      <div class="pitch-rank">04</div>
+      <div class="pitch-info">
+        <div class="pitch-name">Chad Patrick</div>
+        <div class="pitch-team">MIL &middot; Brewers</div>
+      </div>
+      <div class="pitch-line">
+        <span class="pl-stat"><span class="pl-num">6.2</span><span class="pl-lbl">IP</span></span>
+        <span class="pl-stat"><span class="pl-num">2</span><span class="pl-lbl">K</span></span>
+        <span class="pl-stat"><span class="pl-num">3</span><span class="pl-lbl">H</span></span>
+        <span class="pl-stat"><span class="pl-num">1</span><span class="pl-lbl">ER</span></span>
+        <span class="pl-stat"><span class="pl-num">2</span><span class="pl-lbl">BB</span></span>
+      </div>
+      <div class="pitch-dec"></div>
+    </div>
+
+    <div class="pitch-row">
+      <div class="pitch-rank">05</div>
+      <div class="pitch-info">
+        <div class="pitch-name">Emerson Hancock</div>
+        <div class="pitch-team">SEA &middot; Mariners</div>
+      </div>
+      <div class="pitch-line">
+        <span class="pl-stat"><span class="pl-num">6.0</span><span class="pl-lbl">IP</span></span>
+        <span class="pl-stat"><span class="pl-num">6</span><span class="pl-lbl">K</span></span>
+        <span class="pl-stat"><span class="pl-num">4</span><span class="pl-lbl">H</span></span>
+        <span class="pl-stat"><span class="pl-num">2</span><span class="pl-lbl">ER</span></span>
+        <span class="pl-stat"><span class="pl-num">1</span><span class="pl-lbl">BB</span></span>
+      </div>
+      <div class="pitch-dec"></div>
+    </div>
+
+    <div class="pitch-row">
+      <div class="pitch-rank">06</div>
+      <div class="pitch-info">
+        <div class="pitch-name">Jesse Scholtens</div>
+        <div class="pitch-team">TB &middot; Rays</div>
+      </div>
+      <div class="pitch-line">
+        <span class="pl-stat"><span class="pl-num">5.0</span><span class="pl-lbl">IP</span></span>
+        <span class="pl-stat"><span class="pl-num">3</span><span class="pl-lbl">K</span></span>
+        <span class="pl-stat"><span class="pl-num">1</span><span class="pl-lbl">H</span></span>
+        <span class="pl-stat"><span class="pl-num">0</span><span class="pl-lbl">ER</span></span>
+        <span class="pl-stat"><span class="pl-num">2</span><span class="pl-lbl">BB</span></span>
+      </div>
+      <div class="pitch-dec"><span class="dec dec-w">WIN</span></div>
+    </div>
+
+    <div class="pitch-row">
+      <div class="pitch-rank">07</div>
+      <div class="pitch-info">
+        <div class="pitch-name">Shohei Ohtani</div>
+        <div class="pitch-team">LAD &middot; Dodgers</div>
+      </div>
+      <div class="pitch-line">
+        <span class="pl-stat"><span class="pl-num">7.0</span><span class="pl-lbl">IP</span></span>
+        <span class="pl-stat"><span class="pl-num">8</span><span class="pl-lbl">K</span></span>
+        <span class="pl-stat"><span class="pl-num">3</span><span class="pl-lbl">H</span></span>
+        <span class="pl-stat"><span class="pl-num">1</span><span class="pl-lbl">ER</span></span>
+        <span class="pl-stat"><span class="pl-num">1</span><span class="pl-lbl">BB</span></span>
+      </div>
+      <div class="pitch-dec"><span class="dec dec-w">WIN</span></div>
+    </div>
+
+    <div class="pitch-row">
+      <div class="pitch-rank">08</div>
+      <div class="pitch-info">
+        <div class="pitch-name">Tanner Gordon</div>
+        <div class="pitch-team">COL &middot; Rockies</div>
+      </div>
+      <div class="pitch-line">
+        <span class="pl-stat"><span class="pl-num">4.0</span><span class="pl-lbl">IP</span></span>
+        <span class="pl-stat"><span class="pl-num">4</span><span class="pl-lbl">K</span></span>
+        <span class="pl-stat"><span class="pl-num">2</span><span class="pl-lbl">H</span></span>
+        <span class="pl-stat"><span class="pl-num">0</span><span class="pl-lbl">ER</span></span>
+        <span class="pl-stat"><span class="pl-num">1</span><span class="pl-lbl">BB</span></span>
+      </div>
+      <div class="pitch-dec"></div>
+    </div>
+
+    <div class="pitch-row">
+      <div class="pitch-rank">09</div>
+      <div class="pitch-info">
+        <div class="pitch-name">J.T. Ginn</div>
+        <div class="pitch-team">OAK &middot; Athletics</div>
+      </div>
+      <div class="pitch-line">
+        <span class="pl-stat"><span class="pl-num">5.1</span><span class="pl-lbl">IP</span></span>
+        <span class="pl-stat"><span class="pl-num">3</span><span class="pl-lbl">K</span></span>
+        <span class="pl-stat"><span class="pl-num">2</span><span class="pl-lbl">H</span></span>
+        <span class="pl-stat"><span class="pl-num">2</span><span class="pl-lbl">ER</span></span>
+        <span class="pl-stat"><span class="pl-num">4</span><span class="pl-lbl">BB</span></span>
+      </div>
+      <div class="pitch-dec"></div>
+    </div>
+
+    <div class="pitch-row">
+      <div class="pitch-rank">10</div>
+      <div class="pitch-info">
+        <div class="pitch-name">Kevin Ginkel</div>
+        <div class="pitch-team">ARI &middot; Diamondbacks</div>
+      </div>
+      <div class="pitch-line">
+        <span class="pl-stat"><span class="pl-num">2.0</span><span class="pl-lbl">IP</span></span>
+        <span class="pl-stat"><span class="pl-num">4</span><span class="pl-lbl">K</span></span>
+        <span class="pl-stat"><span class="pl-num">2</span><span class="pl-lbl">H</span></span>
+        <span class="pl-stat"><span class="pl-num">1</span><span class="pl-lbl">ER</span></span>
+        <span class="pl-stat"><span class="pl-num">0</span><span class="pl-lbl">BB</span></span>
+      </div>
+      <div class="pitch-dec"></div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ========== 06 WOUNDED ========== -->
+  <section class="wounded">
+    <div class="sec-label"><span class="sec-num">v.</span> The Infirmary</div>
+    <h2 class="wounded-head">The day's <em>wounded,</em><br>and the watched.</h2>
+    <p class="wounded-intro">
+      Milwaukee keeps feeding players into the machine. Chourio&rsquo;s broken hand from the WBC still haunts the roster, Yelich remains shelved, Priester hasn&rsquo;t thrown a pitch in anger all season. In San Diego, Pivetta&rsquo;s flexor strain writes another chapter in the arm-injury novel. One bright spot: Gerrit Cole nearing his return in the Bronx.
+    </p>
+    <div class="inj-list">
+
+    <div class="inj-row">
+      <div class="inj-tag tag-il60">IL-60</div>
+      <div class="inj-body">
+        <div class="inj-name">Jackson Chourio</div>
+        <div class="inj-team">Milwaukee Brewers</div>
+      </div>
+      <div class="inj-detail">Broken left hand (WBC); targeting early May return</div>
+    </div>
+
+    <div class="inj-row">
+      <div class="inj-tag tag-il60">IL-60</div>
+      <div class="inj-body">
+        <div class="inj-name">Quinn Priester</div>
+        <div class="inj-team">Milwaukee Brewers</div>
+      </div>
+      <div class="inj-detail">Thoracic outlet syndrome, right shoulder; has not pitched in 2026</div>
+    </div>
+
+    <div class="inj-row">
+      <div class="inj-tag tag-il15">IL-15</div>
+      <div class="inj-body">
+        <div class="inj-name">Nick Pivetta</div>
+        <div class="inj-team">San Diego Padres</div>
+      </div>
+      <div class="inj-detail">Right flexor strain; expected to miss several weeks</div>
+    </div>
+
+    <div class="inj-row">
+      <div class="inj-tag tag-il10">IL-10</div>
+      <div class="inj-body">
+        <div class="inj-name">Christian Yelich</div>
+        <div class="inj-team">Milwaukee Brewers</div>
+      </div>
+      <div class="inj-detail">Remains on the injured list; timeline unclear</div>
+    </div>
+
+    <div class="inj-row">
+      <div class="inj-tag tag-il60">IL-60</div>
+      <div class="inj-body">
+        <div class="inj-name">Andrew Vaughn</div>
+        <div class="inj-team">Milwaukee Brewers</div>
+      </div>
+      <div class="inj-detail">Broken hamate bone, surgery completed; targeting return before Memorial Day</div>
+    </div>
+
+    <div class="inj-row">
+      <div class="inj-tag tag-il15">IL-15</div>
+      <div class="inj-body">
+        <div class="inj-name">Gerrit Cole</div>
+        <div class="inj-team">New York Yankees</div>
+      </div>
+      <div class="inj-detail">Nearing return; expected back in game action this weekend</div>
+    </div>
+
+    <div class="inj-row">
+      <div class="inj-tag tag-il10">IL-10</div>
+      <div class="inj-body">
+        <div class="inj-name">Jorge Polanco</div>
+        <div class="inj-team">New York Mets</div>
+      </div>
+      <div class="inj-detail">Lingering issue; did not start April 15</div>
+    </div>
+
+    <div class="inj-row">
+      <div class="inj-tag tag-act">ACT</div>
+      <div class="inj-body">
+        <div class="inj-name">Blake Snell</div>
+        <div class="inj-team">Free Agent</div>
+      </div>
+      <div class="inj-detail">Threw a live batting practice session April 15; progressing toward return</div>
+    </div>
+
+    <div class="inj-row">
+      <div class="inj-tag tag-il60">IL-60</div>
+      <div class="inj-body">
+        <div class="inj-name">Johan Oviedo</div>
+        <div class="inj-team">Boston Red Sox</div>
+      </div>
+      <div class="inj-detail">Right elbow strain</div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ========== 07 FINISH ========== -->
+  <section class="finish">
+    <div class="sec-label"><span class="sec-num">vi.</span> The Numbers</div>
+    <h2 class="finish-head">What the day <b>actually</b> <i>produced.</i></h2>
+    <div class="finish-grid">
+      <div class="bigstat">
+        <div class="bn">134</div>
+        <div class="bl">Total runs<br>across 15 games</div>
+      </div>
+      <div class="bigstat">
+        <div class="bn">11</div>
+        <div class="bl">Imanaga strikeouts<br>best in MLB on the night</div>
+      </div>
+      <div class="bigstat">
+        <div class="bn">5</div>
+        <div class="bl">One-run<br>finishes</div>
+      </div>
+      <div class="bigstat">
+        <div class="bn">2</div>
+        <div class="bl">Walk-off<br>victories</div>
+      </div>
+      <div class="bigstat">
+        <div class="bn">1</div>
+        <div class="bl">Extra-inning<br>game</div>
+      </div>
+      <div class="bigstat">
+        <div class="bn">1</div>
+        <div class="bl">Shutout<br>Pirates blank Nats</div>
+      </div>
+    </div>
+    <div class="colophon">
+      <div class="colo-sig">&mdash; The Morning Edition</div>
+      <div class="colo-meta">Compiled from MLB Stats API<br>Typeset in Fraunces &amp; Inter &middot; WEDNESDAY, APRIL 15, 2026</div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
